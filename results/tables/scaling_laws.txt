@@ -1,0 +1,19 @@
+SCALING LAW VERIFICATION
+============================================================
+
+W(C→oracle) at oracle-proximity layer:
+  llama-3-8b: L3  W(C)=8.6469  W(A)=7.0035
+  llama-3-70b: L9  W(C)=8.0051  W(A)=3.9119
+  llama-3-405b: L13  W(C)=5.6136  W(A)=2.6270
+
+Mean A-C gap (introspective amplification scaling):
+  llama-3-8b: 31.1031
+  llama-3-70b: 68.8095
+  llama-3-405b: 257.5712
+
+D-E gap at final layer:
+  llama-3-8b: 44.0772
+  llama-3-70b: 58.9977
+  llama-3-405b: 138.9322
+
+Gemma D-E gap at L41: 202.3676

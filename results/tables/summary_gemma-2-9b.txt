@@ -1,0 +1,23 @@
+SUMMARY — gemma-2-9b
+============================================================
+
+n_layers:              43
+oracle_proximity_layer: L0
+W(A→oracle) at L0:  20.1268
+W(C→oracle) at L0:  79.7887
+
+Introspective amplification:
+  C < A: 26/43 layers (60.5%)
+  Mean A-C gap: 132.2365
+
+Final layer L42 ordering:
+  1. E: 760.6313
+  2. D: 807.7238
+  3. H: 911.4243
+  4. A: 936.7258
+  5. C: 954.9458
+  6. G: 960.3853
+  7. F: 1074.4475
+
+D-E gap at L42: -47.0925
+D < E: False

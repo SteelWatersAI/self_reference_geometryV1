@@ -1,0 +1,34 @@
+# Self-Reference Geometry — exact library versions
+# Environment: tribev2 (Python 3.12)
+# Hardware: RTX 3090 24GB (local), 8x H200 (cloud extraction)
+#
+# Install: pip install -r requirements.txt
+#
+# Note: torch installation is hardware-dependent.
+# For CUDA 12.x: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu121
+# For CPU only:  pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+
+# Core ML
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+torchmetrics==1.9.0
+
+# Transformers / model loading
+transformers==4.57.6
+tokenizers==0.22.2
+accelerate==1.13.0
+
+# TDA pipeline
+ripser==0.6.14
+persim==0.3.8
+
+# Numerics / ML utilities
+numpy==1.26.4
+scikit-learn==1.8.0
+
+# Data storage
+h5py==3.16.0
+
+# Database
+psycopg2-binary==2.9.11

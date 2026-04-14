@@ -1,0 +1,76 @@
+Building BTR_DMN...
+Loading B raw at OPL, best A-C layer, and final layer...
+  llama-3-8b: B at OPL=5.189, best_AC=274.420, final=639.559
+  llama-3-70b: B at OPL=4.347, best_AC=242.479, final=1040.778
+  llama-3-405b: B at OPL=3.705, best_AC=807.563, final=2132.210
+
+
+==========================================================================================
+SCALING CLAIMS AUDIT — RAW W vs NORMALIZED W
+==========================================================================================
+
+1. W(C→BTR_DMN) AT ORACLE-PROXIMITY LAYER
+   Claim in paper: 8.65 → 8.01 → 5.61 (decreasing with scale)
+   Model              OPL     W(C) raw   W(B) raw    W(C)/W(B) Direction
+   -----------------------------------------------------------------
+   llama-3-8b         L3        8.6469     5.1893       1.6663
+   llama-3-70b        L9        8.0051     4.3472       1.8414
+   llama-3-405b       L13       5.6136     3.7048       1.5152
+   → Raw:        8.6469 → 8.0051 → 5.6136
+   → Normalized: 1.6663 → 1.8414 → 1.5152
+   → 1.6663 → 1.8414 → 1.5152  ↑ increases (claim holds in different form)
+
+2. MEAN A-C GAP (introspective amplification)
+   Claim in paper: 31 → 69 → 258 (raw, grows with scale)
+   Model              Layers     Mean W(A)-W(C)  Mean norm gap
+   ------------------------------------------------------------
+   llama-3-8b         32                31.1031         0.0290
+   llama-3-70b        80                68.8095        -0.1460
+   llama-3-405b       126              257.5712        -0.1275
+
+3. D-E GAP AT FINAL LAYER
+   Claim in paper: 44 → 59 → 139 (raw); 0.069 → 0.057 → 0.065 (normalized, stable)
+   Model              Final      W(D)     W(E)   gap raw      W(B)   gap norm
+   ----------------------------------------------------------------------
+   llama-3-8b         L31    393.7734 437.8506   44.0772  639.5591     0.0689
+   llama-3-70b        L79    1283.6971 1342.6948   58.9977 1040.7784     0.0567
+   llama-3-405b       L125   1443.1998 1582.1321  138.9322 2132.2101     0.0652
+
+4. W(A→BTR_DMN) AT ORACLE-PROXIMITY LAYER (oracle-proximity definition)
+   Model              OPL     W(A) raw   W(B) raw    W(A)/W(B)
+   -------------------------------------------------------
+   llama-3-8b         L3        7.0035     5.1893       1.3496
+   llama-3-70b        L9        3.9119     4.3472       0.8999
+   llama-3-405b       L13       2.6270     3.7048       0.7091
+
+5. D RANKING AT FINAL LAYER (normalized)
+   Model              Layer         A        C        D        E        G   D rank
+   ---------------------------------------------------------------------------
+   llama-3-8b         L31      0.8178   0.6806   0.6157   0.6846   0.6221  rank  1/8
+   llama-3-70b        L79      0.8474   0.6073   1.2334   1.2901   1.3893  rank  3/8
+   llama-3-405b       L125     0.8978   0.7931   0.6769   0.7420   0.7228  rank  1/8
+
+6. BEST A-C NORMALIZED SEPARATION (layer of greatest distinction)
+   Model              Layer     W(A)/W(B)    W(C)/W(B)        gap
+   -------------------------------------------------------
+   llama-3-8b         L27          1.0159       0.7493     0.2666
+   llama-3-70b        L40          0.9432       0.6796     0.2636
+   llama-3-405b       L60          1.0909       0.7721     0.3188
+
+7. INTROSPECTIVE AMPLIFICATION % (C < A in normalized space)
+   Claim: 96-97% of layers at all scales
+   Model              Layers total      C<A raw   C<A norm    % raw   % norm
+   ----------------------------------------------------------------------
+   llama-3-8b         32             31         2             96.9%     6.2%
+   llama-3-70b        80             77         2             96.2%     2.5%
+   llama-3-405b       126            122        2             96.8%     1.6%
+
+==========================================================================================
+SUMMARY: Claims that hold in normalized space vs raw only
+==========================================================================================
+
+Check each finding above:
+  ✓ = holds in normalized form (stronger claim)
+  ~ = approximately holds (needs nuanced statement)
+  ✗ = reverses or disappears in normalized form (magnitude artifact)
+

@@ -1,0 +1,23 @@
+SUMMARY — llama-3-70b
+============================================================
+
+n_layers:              80
+oracle_proximity_layer: L9
+W(A→oracle) at L9:  3.9119
+W(C→oracle) at L9:  8.0051
+
+Introspective amplification:
+  C < A: 77/80 layers (96.2%)
+  Mean A-C gap: 68.8095
+
+Final layer L79 ordering:
+  1. C: 632.0947
+  2. A: 881.9075
+  3. D: 1283.6971
+  4. E: 1342.6948
+  5. G: 1446.0006
+  6. H: 1524.1504
+  7. F: 1530.2892
+
+D-E gap at L79: 58.9977
+D < E: True

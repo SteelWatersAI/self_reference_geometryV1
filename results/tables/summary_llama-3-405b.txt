@@ -1,0 +1,23 @@
+SUMMARY — llama-3-405b
+============================================================
+
+n_layers:              126
+oracle_proximity_layer: L13
+W(A→oracle) at L13:  2.6270
+W(C→oracle) at L13:  5.6136
+
+Introspective amplification:
+  C < A: 122/126 layers (96.8%)
+  Mean A-C gap: 257.5712
+
+Final layer L125 ordering:
+  1. D: 1443.1998
+  2. G: 1541.0918
+  3. E: 1582.1321
+  4. F: 1660.8492
+  5. H: 1661.8011
+  6. C: 1690.9769
+  7. A: 1914.3783
+
+D-E gap at L125: 138.9322
+D < E: True

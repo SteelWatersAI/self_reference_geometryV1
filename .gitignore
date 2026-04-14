@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+tribev2/
+
+# Large binary outputs — hosted on Google Drive (links in Appendix H)
+results/figures/*.mp4
+figures/results/*.mp4
+results/pointclouds/
+
+# Working directories
+outputs/
+notebooks/
+
+# Database credentials — copy db_config_template.py to db_config.py
+tda/db_config.py
+db_config.py
+
+# Stale paper versions
+*.docx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.out
+
+# Already in file but making sure
